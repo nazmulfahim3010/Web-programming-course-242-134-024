@@ -42,3 +42,12 @@ Route::middleware(['auth', 'active'])->group(function () {
 Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', AdminCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
 });
+
+/*
+|--------------------------------------------------------------------------
+| Farmer routes
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'active', 'role:farmer'])->prefix('farmer')->name('farmer.')->group(function () {
+    Route::resource('listings', FarmerListingController::class)->except(['show']);
+});
