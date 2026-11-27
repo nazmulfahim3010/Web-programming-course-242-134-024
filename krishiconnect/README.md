@@ -1,59 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KrishiConnect
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Connecting Farmers Directly to Buyers, Empowering Agriculture.**
+A web-based farmer-to-buyer agricultural marketplace for Bangladesh. Individual academic project for the Web Programming course (Metropolitan University, Dept. of SWE).
 
-## About Laravel
+| | |
+|---|---|
+| Backend | PHP **Laravel 12** (MVC, Eloquent, Form Requests, Policies, middleware) |
+| Frontend | HTML5, CSS3, **Bootstrap 5**, JavaScript (Blade views) |
+| Database | **MySQL** (SQLite is used for local quick-start and automated tests) |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features (MVP, per the proposal)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Three roles** – farmer, buyer, administrator – enforced by `role` middleware and policies.
+- **Auth** – register (farmer/buyer only), login/logout, password reset by e-mail link, deactivated accounts blocked, session regenerated on login.
+- **Profiles** – edit details, optional photo, change password.
+- **Listings** – farmers create/edit/deactivate listings with up to 4 validated images (JPG/PNG/WebP, 2 MB), stored on the public disk with random names; listings with requests are deactivated, never hard-deleted.
+- **Catalogue** – keyword search, category/division/district/price filters, sorting, pagination (12/page) with filters preserved.
+- **Purchase requests** – quantity + message, one pending request per buyer/listing, status lifecycle `pending → accepted/rejected/cancelled`, `accepted → completed`, invalid transitions refused; farmer contact is revealed only after acceptance.
+- **In-app notifications** with unread bell counter.
+- **Dashboards** for farmer, buyer and admin.
+- **Moderation** – users can report listings; admin dismisses, suspends the listing or deactivates the account; manage users and categories (a category in use cannot be deleted).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Setup
 
-## Learning Laravel
+Requirements: PHP 8.2+ (with `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`), Composer, MySQL 8.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+cd krishiconnect
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Create a database named `krishiconnect`, then set `DB_USERNAME` / `DB_PASSWORD` in `.env`.
+(For a zero-setup try-out set `DB_CONNECTION=sqlite` and create an empty `database/database.sqlite`.)
 
-## Laravel Sponsors
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Open <http://127.0.0.1:8000>.
 
-### Premium Partners
+### Demo accounts (created by the seeders, password `password`)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Role | Email |
+|---|---|
+| Admin | `admin@krishiconnect.test` |
+| Farmer | `farmer1@krishiconnect.test` (also `farmer2`, `farmer3`) |
+| Buyer | `buyer1@krishiconnect.test` (also `buyer2`) |
 
-## Contributing
+> Change or remove these accounts before any real deployment. Password-reset e-mails are written to `storage/logs/laravel.log` (`MAIL_MAILER=log`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Tests
 
-## Code of Conduct
+```bash
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+49 feature/unit tests cover the proposal's test cases TC-01 … TC-20 (registration, login, deactivated users, role authorization, listing CRUD, image upload rules, search/filter, request lifecycle, notifications, reports, category rules, XSS and SQL-injection checks). The suite runs on in-memory SQLite and needs the `gd` PHP extension for fake image uploads.
 
-## Security Vulnerabilities
+## Project structure
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
+app/Http/Controllers      Public, Auth, Farmer, Buyer, Admin controllers
+app/Http/Middleware       EnsureRole, EnsureUserIsActive
+app/Http/Requests         Form Request validation classes
+app/Models                User, Category, Listing, ListingImage, PurchaseRequest, Notification, Report
+app/Policies              ListingPolicy, PurchaseRequestPolicy
+database/migrations       7 tables (users extended + 6 new)
+database/seeders          Categories, admin, demo data
+resources/views           Blade layouts, components and pages
+public/css, public/js     Green theme and client-side enhancements
+tests/Feature             Automated tests
+```
 
-## License
+## Database (ER overview)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```mermaid
+erDiagram
+  USERS ||--o{ LISTINGS : "posts (farmer)"
+  USERS ||--o{ PURCHASE_REQUESTS : "submits (buyer)"
+  USERS ||--o{ NOTIFICATIONS : receives
+  USERS ||--o{ REPORTS : files
+  CATEGORIES ||--o{ LISTINGS : classifies
+  LISTINGS ||--o{ LISTING_IMAGES : has
+  LISTINGS ||--o{ PURCHASE_REQUESTS : receives
+  LISTINGS ||--o{ REPORTS : "reported in"
+```
+
+## Out of scope (see proposal, Chapter 14.2)
+
+Payments, delivery tracking, AI recommendations, live market-price APIs, native mobile apps, real-time chat.
