@@ -6,11 +6,14 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\RoutesNotifications;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory;
+    // RoutesNotifications supplies notify() for the password-reset mail. The full Notifiable
+    // trait is not used because our own `notifications` relation (custom table) replaces it.
+    use HasFactory, RoutesNotifications;
 
     public const ROLE_FARMER = 'farmer';
     public const ROLE_BUYER = 'buyer';
