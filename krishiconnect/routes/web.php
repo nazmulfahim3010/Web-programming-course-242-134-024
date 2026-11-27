@@ -51,3 +51,12 @@ Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admi
 Route::middleware(['auth', 'active', 'role:farmer'])->prefix('farmer')->name('farmer.')->group(function () {
     Route::resource('listings', FarmerListingController::class)->except(['show']);
 });
+
+/*
+|--------------------------------------------------------------------------
+| Public routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/products', [ListingController::class, 'index'])->name('listings.index');
+Route::get('/products/{listing}', [ListingController::class, 'show'])->name('listings.show');
