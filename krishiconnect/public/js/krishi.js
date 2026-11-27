@@ -34,3 +34,29 @@ document.addEventListener('DOMContentLoaded', () => {
         fill();
     });
 });
+
+// Live thumbnail preview for <input type="file" data-image-preview="#container" data-max-files="4">
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input[data-image-preview]').forEach((input) => {
+        const box = document.querySelector(input.dataset.imagePreview);
+        const max = parseInt(input.dataset.maxFiles || '4', 10);
+        input.addEventListener('change', () => {
+            box.innerHTML = '';
+            let files = Array.from(input.files);
+            if (files.length > max) {
+                alert('You can upload at most ' + max + ' images.');
+                input.value = '';
+                return;
+            }
+            files.forEach((file) => {
+                if (!file.type.startsWith('image/')) return;
+                if (file.size > 2 * 1024 * 1024) { alert(file.name + ' is larger than 2 MB.'); input.value = ''; box.innerHTML = ''; return; }
+                const img = document.createElement('img');
+                img.className = 'preview-thumb';
+                img.src = URL.createObjectURL(file);
+                img.onload = () => URL.revokeObjectURL(img.src);
+                box.appendChild(img);
+            });
+        });
+    });
+});
