@@ -14,3 +14,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// Dependent division -> district dropdowns: <select data-district-target="#district">
+document.addEventListener('DOMContentLoaded', () => {
+    const divisions = window.KC_DIVISIONS || {};
+    document.querySelectorAll('select[data-district-target]').forEach((divSelect) => {
+        const target = document.querySelector(divSelect.dataset.districtTarget);
+        if (!target) return;
+        const fill = () => {
+            const wanted = target.dataset.selected || '';
+            target.innerHTML = '<option value="">Select district</option>';
+            (divisions[divSelect.value] || []).forEach((d) => {
+                const opt = new Option(d, d, false, d === wanted);
+                target.add(opt);
+            });
+            target.dataset.selected = '';
+        };
+        divSelect.addEventListener('change', fill);
+        fill();
+    });
+});
