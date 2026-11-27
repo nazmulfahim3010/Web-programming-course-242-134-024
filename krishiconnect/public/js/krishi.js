@@ -60,3 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// Catalogue filters: submit automatically when a <select data-autosubmit> changes
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('select[data-autosubmit]').forEach((el) => {
+        el.addEventListener('change', () => el.form && el.form.submit());
+    });
+});
