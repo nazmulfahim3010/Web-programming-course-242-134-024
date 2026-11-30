@@ -1,0 +1,28 @@
+:root {
+    --fl-green: #2f6f3e;
+    --fl-green-dark: #1f4d2a;
+    --fl-amber: #f2b632;
+    --fl-bg: #f4f7f2;
+}
+
+body { background: var(--fl-bg); }
+
+.navbar-fl { background: var(--fl-green-dark); }
+.navbar-fl .navbar-brand,
+.navbar-fl .nav-link { color: #fff; }
+.navbar-fl .nav-link:hover,
+.navbar-fl .nav-link.active { color: var(--fl-amber); }
+.navbar-fl .navbar-toggler { border-color: rgba(255, 255, 255, .5); }
+.navbar-fl .navbar-toggler-icon { filter: invert(1); }
+
+.footer-fl { background: var(--fl-green-dark); color: rgba(255, 255, 255, .75); }
+
+.hero { background: linear-gradient(135deg, var(--fl-green), var(--fl-green-dark)); color: #fff; }
+
+.btn-amber { background: var(--fl-amber); border-color: var(--fl-amber); color: #2b2b2b; font-weight: 600; }
+.btn-amber:hover { background: #e0a51f; border-color: #e0a51f; color: #2b2b2b; }
+.btn-primary { background: var(--fl-green); border-color: var(--fl-green); }
+.btn-primary:hover { background: var(--fl-green-dark); border-color: var(--fl-green-dark); }
+
+.card { border: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.stat-card .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--fl-green); }
