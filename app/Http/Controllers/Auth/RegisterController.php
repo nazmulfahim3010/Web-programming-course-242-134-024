@@ -32,6 +32,6 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('success', 'Welcome to FarmLedger, '.$user->name.'!');
+        return redirect()->route('dashboard')->with('success', 'Welcome to FarmLedger, '.$user->name.'!');
     }
 }
