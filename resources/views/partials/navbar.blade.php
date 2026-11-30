@@ -8,6 +8,9 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
+                @auth
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('plots.*') ? 'active' : '' }}" href="{{ route('plots.index') }}">Plots</a></li>
+                @endauth
             </ul>
             <ul class="navbar-nav align-items-lg-center">
                 @guest
