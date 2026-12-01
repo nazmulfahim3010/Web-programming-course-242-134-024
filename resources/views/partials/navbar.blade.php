@@ -11,6 +11,7 @@
                 @auth
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('plots.*') ? 'active' : '' }}" href="{{ route('plots.index') }}">Plots</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('crops.*') ? 'active' : '' }}" href="{{ route('crops.index') }}">Crops</a></li>
                 @endauth
             </ul>
             <ul class="navbar-nav align-items-lg-center">
