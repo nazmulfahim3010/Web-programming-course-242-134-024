@@ -22,6 +22,11 @@ class User extends Authenticatable
         return $this->hasMany(Plot::class);
     }
 
+    public function expenses(): HasMany
+    {
+        return $this->hasMany(Expense::class);
+    }
+
     public function crops(): HasMany
     {
         return $this->hasMany(Crop::class);
