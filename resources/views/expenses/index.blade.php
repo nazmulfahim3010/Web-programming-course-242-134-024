@@ -7,8 +7,44 @@
     <a class="btn btn-amber" href="{{ route('expenses.create') }}"><i class="bi bi-plus-lg"></i> Record expense</a>
 </div>
 
+<form method="GET" action="{{ route('expenses.index') }}" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label for="f_plot" class="form-label small mb-1">Plot</label>
+            <select id="f_plot" name="plot_id" class="form-select form-select-sm">
+                <option value="">All plots</option>
+                @foreach ($plots as $plot)
+                    <option value="{{ $plot->id }}" @selected((int) ($filters['plot_id'] ?? 0) === $plot->id)>{{ $plot->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="f_cat" class="form-label small mb-1">Category</label>
+            <select id="f_cat" name="category" class="form-select form-select-sm">
+                <option value="">All categories</option>
+                @foreach (\App\Models\Expense::CATEGORIES as $value => $label)
+                    <option value="{{ $value }}" @selected(($filters['category'] ?? '') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2 col-6">
+            <label for="f_from" class="form-label small mb-1">From</label>
+            <input type="date" id="f_from" name="from" value="{{ $filters['from'] ?? '' }}" class="form-control form-control-sm @error('from') is-invalid @enderror">
+        </div>
+        <div class="col-md-2 col-6">
+            <label for="f_to" class="form-label small mb-1">To</label>
+            <input type="date" id="f_to" name="to" value="{{ $filters['to'] ?? '' }}" class="form-control form-control-sm @error('to') is-invalid @enderror">
+            @error('to')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button class="btn btn-sm btn-primary flex-grow-1" type="submit">Filter</button>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ route('expenses.index') }}">Reset</a>
+        </div>
+    </div>
+</form>
+
 <div class="card stat-card mb-3"><div class="card-body">
-    <div class="text-muted small">Total spent</div>
+    <div class="text-muted small">{{ array_filter($filters ?? []) ? 'Total (filtered)' : 'Total spent' }}</div>
     <div class="stat-value">&#2547;{{ number_format($total, 2) }}</div>
 </div></div>
 

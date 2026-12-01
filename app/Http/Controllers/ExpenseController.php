@@ -6,17 +6,27 @@ use App\Http\Requests\ExpenseRequest;
 use App\Models\Expense;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class ExpenseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = $request->user()->expenses();
+        $filters = $request->validate([
+            'plot_id' => ['nullable', 'integer'],
+            'category' => ['nullable', Rule::in(array_keys(Expense::CATEGORIES))],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+        ]);
+
+        $query = $request->user()->expenses()->filter($filters);
 
         $total = (clone $query)->sum('amount');
-        $expenses = $query->with(['plot', 'crop'])->latest('spent_on')->latest('id')->paginate(15);
+        $expenses = $query->with(['plot', 'crop'])->latest('spent_on')->latest('id')
+            ->paginate(15)->withQueryString();
+        $plots = $request->user()->plots()->orderBy('name')->get();
 
-        return view('expenses.index', compact('expenses', 'total'));
+        return view('expenses.index', compact('expenses', 'total', 'plots', 'filters'));
     }
 
     public function create(Request $request)

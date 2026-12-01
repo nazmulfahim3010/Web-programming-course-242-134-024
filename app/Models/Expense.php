@@ -47,6 +47,17 @@ class Expense extends Model
         return $this->belongsTo(Crop::class);
     }
 
+    /** Filters: plot_id, crop_id, category, from, to (all optional, ignored when blank). */
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        return $query
+            ->when($filters['plot_id'] ?? null, fn ($q, $v) => $q->where('plot_id', $v))
+            ->when($filters['crop_id'] ?? null, fn ($q, $v) => $q->where('crop_id', $v))
+            ->when($filters['category'] ?? null, fn ($q, $v) => $q->where('category', $v))
+            ->when($filters['from'] ?? null, fn ($q, $v) => $q->whereDate('spent_on', '>=', $v))
+            ->when($filters['to'] ?? null, fn ($q, $v) => $q->whereDate('spent_on', '<=', $v));
+    }
+
     public function categoryLabel(): string
     {
         return self::CATEGORIES[$this->category] ?? ucfirst($this->category);
