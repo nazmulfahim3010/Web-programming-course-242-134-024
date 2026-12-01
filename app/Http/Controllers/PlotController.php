@@ -32,7 +32,12 @@ class PlotController extends Controller
     {
         Gate::authorize('view', $plot);
 
-        return view('plots.show', compact('plot'));
+        return view('plots.show', [
+            'plot' => $plot,
+            'crops' => $plot->crops()->latest('planted_on')->get(),
+            'recentExpenses' => $plot->expenses()->latest('spent_on')->latest('id')->limit(5)->get(),
+            'totalExpenses' => $plot->expenses()->sum('amount'),
+        ]);
     }
 
     public function edit(Plot $plot)
