@@ -12,6 +12,7 @@
             @endforeach
         </select>
         <button class="btn btn-sm btn-primary" type="submit">Show</button>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ route('export.report', array_filter(['season' => $season])) }}"><i class="bi bi-download"></i> CSV</a>
     </form>
 </div>
 

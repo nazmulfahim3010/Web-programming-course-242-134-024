@@ -4,7 +4,10 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Harvests &amp; sales</h1>
-    <a class="btn btn-amber" href="{{ route('harvests.create') }}"><i class="bi bi-plus-lg"></i> Record harvest</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{{ route('export.harvests') }}"><i class="bi bi-download"></i> CSV</a>
+        <a class="btn btn-amber" href="{{ route('harvests.create') }}"><i class="bi bi-plus-lg"></i> Record harvest</a>
+    </div>
 </div>
 
 <div class="card stat-card mb-3"><div class="card-body">

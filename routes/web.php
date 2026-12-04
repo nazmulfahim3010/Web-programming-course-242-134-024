@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CropController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\PlotController;
 use App\Http\Controllers\ReportController;
@@ -28,4 +29,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('expenses', ExpenseController::class)->except('show');
     Route::resource('harvests', HarvestController::class)->except('show');
     Route::get('/reports/season', [ReportController::class, 'season'])->name('reports.season');
+
+    Route::prefix('export')->name('export.')->group(function () {
+        Route::get('/expenses.csv', [ExportController::class, 'expenses'])->name('expenses');
+        Route::get('/harvests.csv', [ExportController::class, 'harvests'])->name('harvests');
+        Route::get('/season-report.csv', [ExportController::class, 'report'])->name('report');
+    });
 });

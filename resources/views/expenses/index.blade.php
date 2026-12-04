@@ -4,7 +4,10 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Expenses</h1>
-    <a class="btn btn-amber" href="{{ route('expenses.create') }}"><i class="bi bi-plus-lg"></i> Record expense</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{{ route('export.expenses', array_filter($filters ?? [])) }}"><i class="bi bi-download"></i> CSV</a>
+        <a class="btn btn-amber" href="{{ route('expenses.create') }}"><i class="bi bi-plus-lg"></i> Record expense</a>
+    </div>
 </div>
 
 <form method="GET" action="{{ route('expenses.index') }}" class="card card-body mb-3">
