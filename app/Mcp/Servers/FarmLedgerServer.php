@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Prompts\SeasonalReviewPrompt;
 use App\Mcp\Resources\FarmOverviewResource;
 use App\Mcp\Tools\AddExpenseTool;
 use App\Mcp\Tools\ListCropsTool;
@@ -36,6 +37,6 @@ class FarmLedgerServer extends Server
     ];
 
     protected array $prompts = [
-        //
+        SeasonalReviewPrompt::class,
     ];
 }
