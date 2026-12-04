@@ -33,3 +33,18 @@ document.querySelectorAll('select[data-crop-filter]').forEach(function (plotSele
     plotSelect.addEventListener('change', filterCrops);
     filterCrops();
 });
+
+// Copy a field's value: <button data-copy="#fieldId">
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        var field = document.querySelector(button.dataset.copy);
+        if (!field) { return; }
+        field.select();
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(field.value);
+        } else {
+            document.execCommand('copy');
+        }
+        button.textContent = 'Copied';
+    });
+});

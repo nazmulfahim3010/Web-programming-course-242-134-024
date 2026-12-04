@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CropController;
@@ -28,6 +29,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('crops', CropController::class);
     Route::resource('expenses', ExpenseController::class)->except('show');
     Route::resource('harvests', HarvestController::class)->except('show');
+    Route::get('/tokens', [ApiTokenController::class, 'index'])->name('tokens.index');
+    Route::post('/tokens', [ApiTokenController::class, 'store'])->name('tokens.store');
+    Route::delete('/tokens/{token}', [ApiTokenController::class, 'destroy'])->name('tokens.destroy');
+
     Route::get('/reports/season', [ReportController::class, 'season'])->name('reports.season');
 
     Route::prefix('export')->name('export.')->group(function () {

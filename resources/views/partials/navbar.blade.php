@@ -27,6 +27,8 @@
                             <i class="bi bi-person-circle"></i> {{ $u->name }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('tokens.index') }}">AI assistant (API tokens)</a></li>
+                            <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">@csrf
                                     <button class="dropdown-item" type="submit">Logout</button>
