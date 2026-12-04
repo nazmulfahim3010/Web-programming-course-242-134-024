@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Mcp\Servers;
+
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Attributes\Instructions;
+use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\Version;
+
+#[Name('FarmLedger')]
+#[Version('1.0.0')]
+#[Instructions(<<<'TEXT'
+FarmLedger is a farm record book for small farmers in Bangladesh. Use these tools to read and
+update the signed-in farmer's own plots, crops, expenses and harvest sales. All amounts are in
+Bangladeshi taka (BDT). Dates use the YYYY-MM-DD format. Look up plots and crops first so you can
+refer to them by id, and never invent ids.
+TEXT)]
+class FarmLedgerServer extends Server
+{
+    protected array $tools = [
+        //
+    ];
+
+    protected array $resources = [
+        //
+    ];
+
+    protected array $prompts = [
+        //
+    ];
+}
