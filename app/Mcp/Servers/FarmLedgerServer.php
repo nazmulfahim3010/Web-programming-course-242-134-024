@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Tools\AddExpenseTool;
 use App\Mcp\Tools\ListCropsTool;
 use App\Mcp\Tools\ListPlotsTool;
 use Laravel\Mcp\Server;
@@ -22,6 +23,7 @@ class FarmLedgerServer extends Server
     protected array $tools = [
         ListPlotsTool::class,
         ListCropsTool::class,
+        AddExpenseTool::class,
     ];
 
     protected array $resources = [
