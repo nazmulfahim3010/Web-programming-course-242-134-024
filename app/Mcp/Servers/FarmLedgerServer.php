@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Resources\FarmOverviewResource;
 use App\Mcp\Tools\AddExpenseTool;
 use App\Mcp\Tools\ListCropsTool;
 use App\Mcp\Tools\ListPlotsTool;
@@ -31,7 +32,7 @@ class FarmLedgerServer extends Server
     ];
 
     protected array $resources = [
-        //
+        FarmOverviewResource::class,
     ];
 
     protected array $prompts = [
