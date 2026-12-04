@@ -41,6 +41,11 @@ class Crop extends Model
         return $this->hasMany(Expense::class);
     }
 
+    public function harvests(): HasMany
+    {
+        return $this->hasMany(Harvest::class);
+    }
+
     public function badgeClass(): string
     {
         return match ($this->status) {

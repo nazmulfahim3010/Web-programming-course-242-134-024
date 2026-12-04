@@ -27,6 +27,11 @@ class User extends Authenticatable
         return $this->hasMany(Expense::class);
     }
 
+    public function harvests(): HasMany
+    {
+        return $this->hasMany(Harvest::class);
+    }
+
     public function crops(): HasMany
     {
         return $this->hasMany(Crop::class);

@@ -37,6 +37,11 @@ class Plot extends Model
         return $this->hasMany(Expense::class);
     }
 
+    public function harvests(): HasMany
+    {
+        return $this->hasMany(Harvest::class);
+    }
+
     public function areaLabel(): string
     {
         return rtrim(rtrim($this->area, '0'), '.').' '.(self::AREA_UNITS[$this->area_unit] ?? $this->area_unit);
