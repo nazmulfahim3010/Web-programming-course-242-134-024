@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PlotRequest;
 use App\Models\Plot;
+use App\Services\ProfitService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -28,7 +29,7 @@ class PlotController extends Controller
         return redirect()->route('plots.index')->with('success', 'Plot added.');
     }
 
-    public function show(Plot $plot)
+    public function show(Plot $plot, ProfitService $profit)
     {
         Gate::authorize('view', $plot);
 
@@ -37,6 +38,7 @@ class PlotController extends Controller
             'crops' => $plot->crops()->latest('planted_on')->get(),
             'recentExpenses' => $plot->expenses()->latest('spent_on')->latest('id')->limit(5)->get(),
             'totalExpenses' => $plot->expenses()->sum('amount'),
+            'profit' => $profit->forPlot($plot),
         ]);
     }
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CropRequest;
 use App\Models\Crop;
+use App\Services\ProfitService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -34,11 +35,15 @@ class CropController extends Controller
         return redirect()->route('crops.index')->with('success', 'Crop added.');
     }
 
-    public function show(Crop $crop)
+    public function show(Crop $crop, ProfitService $profit)
     {
         Gate::authorize('view', $crop);
 
-        return view('crops.show', ['crop' => $crop->load('plot')]);
+        return view('crops.show', [
+            'crop' => $crop->load('plot'),
+            'profit' => $profit->forCrop($crop),
+            'harvests' => $crop->harvests()->latest('harvested_on')->get(),
+        ]);
     }
 
     public function edit(Request $request, Crop $crop)

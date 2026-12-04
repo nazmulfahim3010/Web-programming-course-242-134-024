@@ -10,6 +10,8 @@
     </div>
 </div>
 
+@include('partials.profit-cards')
+
 <div class="row g-3 mb-3">
     <div class="col-lg-8">
         <div class="card h-100">
