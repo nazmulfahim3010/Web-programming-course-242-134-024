@@ -14,6 +14,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('crops.*') ? 'active' : '' }}" href="{{ route('crops.index') }}">Crops</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('expenses.*') ? 'active' : '' }}" href="{{ route('expenses.index') }}">Expenses</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('harvests.*') ? 'active' : '' }}" href="{{ route('harvests.index') }}">Harvests</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.season') }}">Report</a></li>
                 @endauth
             </ul>
             <ul class="navbar-nav align-items-lg-center">

@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\HarvestController;
 use App\Http\Controllers\PlotController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -26,4 +27,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('crops', CropController::class);
     Route::resource('expenses', ExpenseController::class)->except('show');
     Route::resource('harvests', HarvestController::class)->except('show');
+    Route::get('/reports/season', [ReportController::class, 'season'])->name('reports.season');
 });
