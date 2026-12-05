@@ -62,6 +62,13 @@ class CropController extends Controller
 
         $crop->update($request->validated());
 
+        // moving a crop to another plot must carry its sales and expenses along,
+        // otherwise plot totals and profit would be wrong
+        if ($crop->wasChanged('plot_id')) {
+            $crop->harvests()->update(['plot_id' => $crop->plot_id]);
+            $crop->expenses()->update(['plot_id' => $crop->plot_id]);
+        }
+
         return redirect()->route('crops.show', $crop)->with('success', 'Crop updated.');
     }
 
