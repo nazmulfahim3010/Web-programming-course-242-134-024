@@ -1,5 +1,9 @@
 # FarmLedger
 
+## Demo video
+
+[Watch the screen recording on Google Drive](https://drive.google.com/drive/folders/1KtrvV-hIzwsxGoeXEwrV-rPbhJU8-uk0?usp=sharing)
+
 ## Documents
 
 | Document | PDF | Source |
