@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "farmledger": {
+      "command": "php",
+      "args": ["artisan", "farmledger:mcp"],
+      "env": {
+        "FARMLEDGER_TOKEN": "${FARMLEDGER_TOKEN}"
+      }
+    }
+  }
+}
