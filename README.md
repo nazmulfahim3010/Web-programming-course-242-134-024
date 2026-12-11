@@ -1,5 +1,20 @@
 # FarmLedger
 
+## Documents
+
+| Document | PDF | Source |
+|---|---|---|
+| Project proposal and features list | [PDF](docs/submission/1_Project_Proposal.pdf) | [md](docs/submission/1_Project_Proposal.md) |
+| Technical document | [PDF](docs/submission/2_Technical_Document.pdf) | [md](docs/submission/2_Technical_Document.md) |
+| User guide | [PDF](docs/submission/3_User_Guide.pdf) | [md](docs/submission/3_User_Guide.md) |
+| Market research and competitor analysis | [PDF](docs/submission/6_Market_Research.pdf) | [md](docs/submission/6_Market_Research.md) |
+| Screen-recording script | | [md](docs/submission/4_Video_Script.md) |
+| Submission sheet | | [md](docs/submission/5_Submission_Sheet.md) |
+| ER diagram | | [md](docs/ER_DIAGRAM.md) |
+| MCP setup guide (Claude / MCP Inspector) | | [md](docs/MCP_SETUP.md) |
+| Security review | | [md](docs/SECURITY.md) |
+| 7-day / 40-commit plan | | [md](docs/PLAN.md) |
+
 A farm record-keeping web app for small farmers, with a built-in **MCP (Model Context Protocol) server**
 so an AI assistant such as Claude can read and update the farm's records through authenticated tools.
 
