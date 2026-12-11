@@ -37,3 +37,6 @@ A working, documented web app that a farmer can use from a phone or computer, wi
 
 ## 7. Limitations and future work
 No email verification or password reset yet; no per-token permissions. Future: Bangla interface, voice input, market-price and weather data, mobile app.
+
+## 8. Market research summary
+Existing tools either advise farmers (Bangladeshi apps such as Khamari, Rice Solution, Weather4Farmers) or offer full record-keeping at USD prices and in English only (Farmbrite, Agrivi). No competitor found links a simple farm ledger to an AI assistant through MCP. FarmLedger targets this niche: a free, simple, profit-focused ledger for smallholders. Full analysis, comparison table and SWOT: *6_Market_Research.pdf*.

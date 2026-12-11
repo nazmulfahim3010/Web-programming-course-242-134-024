@@ -7,6 +7,7 @@
 
 | Item | Link |
 |---|---|
+| Market research PDF | _Upload `6_Market_Research.pdf`, paste link_ |
 | Proposal PDF | _Upload `1_Project_Proposal.pdf` to Drive and paste link_ |
 | Technical document PDF | _Upload `2_Technical_Document.pdf`, paste link_ |
 | User guide PDF | _Upload `3_User_Guide.pdf`, paste link_ |
